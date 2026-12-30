@@ -169,4 +169,5 @@ The commits below are in a private working repository, so the public history can
 * The end points of the simulated intervals were computed for 25 of the 1,000 repetitions per scenario; coverage uses all 1,000.
 * Rehearsals before the gates used real early-period data for 18 fields and stand-in data for 7. Their gate estimates were not viewed.
 * The estimator was made faster after the first rehearsal; p values and intervals were identical in the comparison.
-* After gate 1 was seen, only a figure for the gates, this log, the report and the recomputation above were added. The recomputation also printed national AI shares and their correlation with early AI strength (0.38); no other specification was tried.
+* After gate 1 was seen, only a figure for the gates, this log, the report and the recomputation above were added. The recomputation also printed national AI shares and their correlation with early AI strength (0.38).
+* After the result, a review refitted the first stage twice to look for a cause: own papers left in the exposure (-0.244, F = 4.5) and without China and the USA (-0.234, F = 3.9). Point estimates only; the verdict stands. See `diagnose2.py`. No other specification was tried.

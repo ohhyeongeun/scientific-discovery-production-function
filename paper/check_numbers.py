@@ -9,7 +9,7 @@ import re
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-FILES = {"r": "results/results.json", "f": "results/f2_gates.json"}
+FILES = {"r": "results/results.json", "f": "results/f2_gates.json", "g": "results/f2_diagnosis.json"}
 DATA = {k: json.loads((HERE.parent / f).read_text(encoding="utf-8")) for k, f in FILES.items()}
 
 # Not results: definitions and settings from the plan, and dates.

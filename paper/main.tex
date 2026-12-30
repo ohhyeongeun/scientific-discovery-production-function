@@ -10,7 +10,8 @@
 \usepackage[hidelinks]{hyperref}
 
 % Measured values. The first argument names the value in the result files
-% (r = results/results.json, f = results/f2_gates.json); it is not printed. check_numbers.py compares both.
+% (r = results/results.json, f = results/f2_gates.json,
+% g = results/f2_diagnosis.json); it is not printed. check_numbers.py compares both.
 \newcommand{\res}[2]{\ensuremath{#2}}
 \newcommand{\ci}[4]{\ensuremath{#2} [\ensuremath{#3}, \ensuremath{#4}]}
 
@@ -157,8 +158,8 @@ Power & at least 80\% & \res{f:power/as_observed*100}{85}\%; \res{f:power/scaled
 \end{tabular}
 \end{table}
 
-The first stage failed, with the wrong sign, over \res{f:gate1_first_stage/cells}{1{,}318} country-field cells. We therefore stopped. The later counts of top 10\% papers were never downloaded, and we tried no other specification. This is a failure of the design, not evidence that AI has no effect on science; power would also have been too low.
-We can only guess at the reason. Early strength in AI and in the rest of computer science correlate at \res{f:sample/corr_ai_other_cs}{0.78}, which leaves little separate signal, and early AI may be a poor guide to who adopted deep learning. Leaving out the country's own papers also lowers its exposure slightly where its own AI share rose.
+The first stage failed, with the wrong sign, over \res{f:gate1_first_stage/cells}{1{,}318} country-field cells. We therefore stopped. The later counts of top 10\% papers were never downloaded, and we did not search for a specification that passes. This is a failure of the design, not evidence that AI has no effect on science; power would also have been too low.
+We can only guess at the reason. Early strength in AI and in the rest of computer science correlate at \res{f:sample/corr_ai_other_cs}{0.78}, which leaves little separate signal, and early AI may be a poor guide to who adopted deep learning. Leaving out the country's own papers is not the cause: in a check made after the result, keeping them gives \res{g:own papers left in/estimate}{-0.244} with $F=\res{g:own papers left in/F}{4.5}$, and dropping China and the United States \res{g:without China and the USA/estimate}{-0.234} with $F=\res{g:without China and the USA/F}{3.9}$.
 Papers using AI may in addition be classified as computer science and so leave the sample; how many do is unknown.
 
 \section{Limitations}
