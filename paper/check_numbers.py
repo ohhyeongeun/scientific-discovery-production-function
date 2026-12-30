@@ -1,0 +1,67 @@
+"""Check every number in main.tex against the result files. Needs only Python: python paper/check_numbers.py
+
+1. Each \\res{key}{value} and \\ci{key}{value}{low}{high} must equal the rounded value in the JSON file.
+2. No other digit may appear in the text, except the design constants listed below, each as an exact phrase.
+"""
+import json
+import pathlib
+import re
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+FILES = {"r": "results/results.json"}
+DATA = {k: json.loads((HERE.parent / f).read_text(encoding="utf-8")) for k, f in FILES.items()}
+
+# Not results: definitions and settings from the plan, and dates.
+CONSTANTS = [
+    r"top 10\% by citations", r"the top 1\%", "accumulated since 1990", "TOP500", r"Y_{i,t+2}", "inputs from 2004 to 2021", r"95\% intervals from 2,000 bootstrap draws",
+    r"at least 80\% of the grid", "2000--2021", "between 2000 and 2021", r"a true $\delta$ of 0.5", r"the 95\% interval contains",
+    r"(1+K)^{\delta}", r"\ln(1+K_{it})", r"(1+K_t)^{1+\delta} = (1+K_0)^{1+\delta} + (1+\delta)", r"\delta \neq -1", r"$\delta > -1$", r"finite $\delta > -1$", r"$\delta < -1$"]
+
+
+def lookup(key):
+    key, _, scale = key.partition("*")
+    source, path = key.split(":", 1)
+    v = DATA[source]
+    for p in path.split("/"):
+        v = v[int(p)] if isinstance(v, list) else v[p]
+    k = float(scale) if scale else 1
+    if isinstance(v, dict):
+        return [v["est"] * k, *sorted(x * k for x in v["ci"])]
+    return v * k
+
+
+def differs(value, shown):
+    plain = shown.replace("{,}", "")
+    return f"{value:.{len(plain.partition('.')[2])}f}" != plain
+
+
+def main():
+    text = (HERE / "main.tex").read_text(encoding="utf-8")
+    text = text.split(r"\maketitle", 1)[1].split(r"\begin{thebibliography}", 1)[0]
+    arg = r"\{((?:[^{}]|\{,\})*)\}"
+    bad, n = [], 0
+    for key, *shown in re.findall(r"\\ci" + arg * 4, text):
+        for value, s in zip(lookup(key), shown):
+            n += 1
+            if differs(value, s):
+                bad.append(f"{key}: text {s}, file {value}")
+    for key, s in re.findall(r"\\res" + arg * 2, text):
+        n += 1
+        if differs(lookup(key), s):
+            bad.append(f"{key}: text {s}, file {lookup(key)}")
+    rest = re.sub(r"\\ci" + arg * 4 + r"|\\res" + arg * 2, " ", text)
+    rest = re.sub(r"\\(?:citet|citep|ref|eqref|label|includegraphics(?:\[[^\]]*\])?|url)\{[^}]*\}", " ", rest)
+    rest = re.sub(r"\s+", " ", rest)
+    for phrase in sorted(CONSTANTS, key=len, reverse=True):
+        if phrase in rest:
+            rest = rest.replace(phrase, " ")
+        elif not any(phrase in p and p != phrase for p in CONSTANTS):
+            bad.append(f"listed constant not in the text: {phrase}")
+    bad += [f"unlisted number: ...{rest[max(0, m.start() - 40):m.end() + 25]}..." for m in re.finditer(r"\d+", rest)]
+    print("\n".join(bad) or f"{n} values match the result files; no unlisted number in the text")
+    return bool(bad)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
