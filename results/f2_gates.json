@@ -1,0 +1,139 @@
+{
+ "sample": {
+  "countries": 60,
+  "iso": "AR AT AU BE BG BR CA CH CL CN CO CU CZ DE DK DZ EG ES FI FR GB GR HK HR HU ID IE IL IN IR IT JP KR LT MX MY NG NL NO NZ PH PK PL PT RO RS RU SA SE SG SI SK TH TN TR TW UA US VE ZA",
+  "fields": 25,
+  "main_cells": 1318,
+  "placebo_cells": 1178,
+  "corr_ai_other_cs": 0.77965,
+  "field_ai_rise_points": {
+   "Health Professions": 2.61,
+   "Neuroscience": 2.513,
+   "Decision Sciences": 2.486,
+   "Engineering": 2.397,
+   "Pharmacology, Toxicology and Pharmaceutics": 2.244,
+   "Physics and Astronomy": 1.936,
+   "Earth and Planetary Sciences": 1.796,
+   "Environmental Science": 1.649,
+   "Energy": 1.35,
+   "Biochemistry, Genetics and Molecular Biology": 1.261,
+   "Chemical Engineering": 0.916,
+   "Mathematics": 0.882,
+   "Agricultural and Biological Sciences": 0.852,
+   "Chemistry": 0.816,
+   "Medicine": 0.804,
+   "Materials Science": 0.801,
+   "Economics, Econometrics and Finance": 0.472,
+   "Dentistry": 0.428,
+   "Business, Management and Accounting": 0.398,
+   "Psychology": 0.352,
+   "Immunology and Microbiology": 0.26,
+   "Social Sciences": 0.257,
+   "Veterinary": 0.21,
+   "Nursing": 0.115,
+   "Arts and Humanities": 0.086
+  }
+ },
+ "interval_coverage": {
+  "scenarios": [
+   {
+    "cell_sd": 0.2,
+    "country_shock": 0,
+    "coverage": 0.957,
+    "needed": 0.93,
+    "mean_estimate": 0.039969,
+    "power_at_0.04": 0.958,
+    "mean_width": 0.038608,
+    "end_points_agree": 1.0
+   },
+   {
+    "cell_sd": 0.35,
+    "country_shock": 0,
+    "coverage": 0.957,
+    "needed": 0.93,
+    "mean_estimate": 0.039947,
+    "power_at_0.04": 0.624,
+    "mean_width": 0.067564,
+    "end_points_agree": 1.0
+   },
+   {
+    "cell_sd": 0.35,
+    "country_shock": 0.05,
+    "coverage": 0.956,
+    "needed": 0.93,
+    "mean_estimate": 0.03977,
+    "power_at_0.04": 0.451,
+    "mean_width": 0.07801,
+    "end_points_agree": 1.0
+   },
+   {
+    "cell_sd": 0.35,
+    "country_shock": 0.1,
+    "coverage": 0.961,
+    "needed": 0.92,
+    "mean_estimate": 0.039594,
+    "power_at_0.04": 0.269,
+    "mean_width": 0.10846,
+    "end_points_agree": 1.0
+   }
+  ],
+  "accepted": true
+ },
+ "leave_one_out_errors": false,
+ "gate1_first_stage": {
+  "theta": -0.22906,
+  "ci": [
+   -0.47176,
+   0.0093707
+  ],
+  "p": 0.0575,
+  "clustered_se": 0.11263,
+  "clustered_F": 4.1359,
+  "countries": 60,
+  "cells": 1318,
+  "unit": "points of AI share per SD x SD",
+  "pass": false
+ },
+ "gate2_audit": {
+  "precision": 0.87,
+  "n_ai": 100,
+  "missed_share_in_unlabelled": 0.0,
+  "n_other": 100,
+  "pass": true
+ },
+ "gate3_placebo": {
+  "theta": -0.0072652,
+  "ci": [
+   -0.032711,
+   0.018708
+  ],
+  "p": 0.5785,
+  "clustered_se": 0.012144,
+  "clustered_F": 0.3579,
+  "countries": 60,
+  "cells": 1178,
+  "outcome": "pass",
+  "pass": true
+ },
+ "power": {
+  "residual_sd": 0.24153,
+  "theta": 0.04,
+  "as_observed": 0.852,
+  "scaled_to_11_years": 0.523,
+  "at_least_80pct_both": false
+ },
+ "gate4_false_exposure_pre_period": {
+  "theta": -0.0050767,
+  "ci": [
+   -0.033902,
+   0.023302
+  ],
+  "p": 0.7136,
+  "clustered_se": 0.012828,
+  "clustered_F": 0.15662,
+  "countries": 60,
+  "cells": 1178,
+  "pass": true,
+  "corr_with_ai_rise": 0.0029349
+ }
+}

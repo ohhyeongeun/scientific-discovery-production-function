@@ -10,7 +10,7 @@
 \usepackage[hidelinks]{hyperref}
 
 % Measured values. The first argument names the value in the result files
-% (r = results/results.json); it is not printed. check_numbers.py compares both.
+% (r = results/results.json, f = results/f2_gates.json); it is not printed. check_numbers.py compares both.
 \newcommand{\res}[2]{\ensuremath{#2}}
 \newcommand{\ci}[4]{\ensuremath{#2} [\ensuremath{#3}, \ensuremath{#4}]}
 
@@ -28,7 +28,8 @@ We estimate that function on open data for \res{r:primary/countries}{64} countri
 The difficulty parameter is \ci{r:primary/delta}{-1.13}{-1.38}{-0.90}. Read literally, a larger stock raises the yearly number of discoveries, but the interval includes $-1$, the value at which proportional growth with constant inputs neither rises nor falls.
 In an exploratory check it becomes \ci{r:variants/with current output/delta}{0.26}{-0.09}{0.53} once current output is added, which suggests that accumulated output partly tracks a country's changing output level.
 We find no evidence that supercomputing capacity raises output, \ci{r:primary/beta}{0.008}{-0.015}{0.031}, and the estimate fails all four checks set in advance.
-We find no evidence that articles per researcher fell between 2000 and 2021, while resident patents per researcher fell in the average country but not clearly in the total. All results are associations.
+We find no evidence that articles per researcher fell between 2000 and 2021, while resident patents per researcher fell in the average country but not clearly in the total.
+A follow-up on whether AI use raised high-impact output stopped at its first check: early AI strength did not predict where AI use later rose. It says nothing about the effect of AI. All results are associations.
 \end{abstract}
 
 \section{Introduction}
@@ -126,6 +127,40 @@ With constant inputs $A = aH^{\alpha}C^{\beta}$, \eqref{eq:model} integrates to
 For any finite $\delta > -1$ and $A > 0$, $K$ grows without bound while its proportional growth rate falls toward zero; for $\delta > 0$ the yearly increment also falls toward zero. The equation thus has no saturation point. A plateau needs another assumption, such as knowledge becoming obsolete.
 At $\delta = -1$ growth is exponential, and for $\delta < -1$ the stock diverges in finite time. The point estimate lies in that last region, though its interval includes $-1$, which is one more reason not to extrapolate it.
 
+\section{A follow-up on AI use that stopped at its first check}
+\label{sec:followup}
+TOP500 says little about AI, so we designed a second study across fields. It asks whether countries that were strong in AI between 2002 and 2006 later gained more top 10\% papers in the fields where AI methods spread most.
+For country $c$ and field $f$ the planned regression is
+\begin{equation}
+\Delta \ln Y_{cf} = \mu_c + \lambda_f + \theta\, s_c a_{cf} + \gamma\, o_c a_{cf} + \varepsilon_{cf},
+\end{equation}
+where $\Delta$ is the change from 2007--2011 to 2018--2022, $s_c$ is the early share of AI papers, $o_c$ that of other computer science, and $a_{cf}$ the rise in the world share of the field's papers that use AI methods, leaving out the country's own papers. All three are standardised, the two shares after taking logs. The sample has \res{f:sample/countries}{60} countries and \res{f:sample/fields}{25} fields, without computer science.
+Intervals invert a permutation test that reassigns early AI strength across countries.
+
+The plan was committed before the data were fetched, and two amendments before any estimate was viewed. It allowed the later outcome to be downloaded only after a series of checks (Table~\ref{tab:gates}).
+\begin{table}[t]
+\centering
+\caption{Checks set for the follow-up. The first-stage estimate is in percentage points of AI share, the pre-period ones in log points, each per standard deviation of early strength and of field exposure. The false exposure is the rise of CRISPR and sequencing papers. Power is for an effect of 0.04.}
+\label{tab:gates}
+\small
+\begin{tabular}{p{0.31\linewidth}p{0.23\linewidth}p{0.28\linewidth}l}
+\toprule
+Check & Required & Result & \\
+\midrule
+Coverage of simulated intervals & at least 93\%; 92\% with the largest country shocks & \res{f:interval_coverage/scenarios/2/coverage*100}{95.6} to \res{f:interval_coverage/scenarios/3/coverage*100}{96.1}\% & pass \\
+First stage: exposure predicts the cell's own rise in AI share & positive, $F \ge 10$ & \ci{f:gate1_first_stage}{-0.229}{-0.472}{0.009}, $F=\res{f:gate1_first_stage/clustered_F}{4.1}$ & \textbf{fail} \\
+AI labels correct, blind reading by an AI assistant & at least 80\% & \res{f:gate2_audit/precision*100}{87} of \res{f:gate2_audit/n_ai}{100} & pass \\
+Effect from 2002--2006 to 2007--2011 & interval includes zero, within $\pm 0.04$ & \ci{f:gate3_placebo}{-0.007}{-0.033}{0.019} & pass \\
+False exposure, same early period & interval includes zero & \ci{f:gate4_false_exposure_pre_period}{-0.005}{-0.034}{0.023} & pass \\
+Power & at least 80\% & \res{f:power/as_observed*100}{85}\%; \res{f:power/scaled_to_11_years*100}{52}\% when noise is scaled to the longer gap & low \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first stage failed, with the wrong sign, over \res{f:gate1_first_stage/cells}{1{,}318} country-field cells. We therefore stopped. The later counts of top 10\% papers were never downloaded, and we tried no other specification. This is a failure of the design, not evidence that AI has no effect on science; power would also have been too low.
+We can only guess at the reason. Early strength in AI and in the rest of computer science correlate at \res{f:sample/corr_ai_other_cs}{0.78}, which leaves little separate signal, and early AI may be a poor guide to who adopted deep learning. Leaving out the country's own papers also lowers its exposure slightly where its own AI share rose.
+Papers using AI may in addition be classified as computer science and so leave the sample; how many do is unknown.
+
 \section{Limitations}
 Papers, citations and patents are not knowledge, and the unit and starting year of $K$ are arbitrary. Database coverage changes over time. Researcher statistics contain breaks and interpolation, and the sample favours countries with good statistics.
 TOP500 lists are voluntary and omit cloud and most AI computing. We found no data on the use of AI agents at this level, so the exchange rate between researchers and agents cannot be estimated here. Spillovers between countries are not modelled. We did not carry out a systematic literature review.
@@ -134,7 +169,9 @@ TOP500 lists are voluntary and omit cloud and most AI computing. We found no dat
 A production function of discovery can be written down and fitted, but the country panel and estimators used here do not reliably determine all its exponents. Published or simulated values for the difficulty of research, or for the contribution of computing, should come with a test of whether the data could have told a different value apart.
 
 \section*{Availability}
-Code, data, the plan and all results are at \url{https://github.com/ohhyeongeun/scientific-discovery-production-function}. This work was produced with substantial AI assistance and has not been peer reviewed.
+Code, data, both plans and all results are at \url{https://github.com/ohhyeongeun/scientific-discovery-production-function}. This work was produced with substantial AI assistance and has not been peer reviewed.
+
+The plans were committed in a private working repository and not registered elsewhere, so the public history cannot confirm their timing.
 
 \section*{Acknowledgments}
 Experiments in this work were run and tracked with OpenResearch~\citep{openresearch}.

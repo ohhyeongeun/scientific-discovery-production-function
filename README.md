@@ -119,6 +119,10 @@ $$(1+K_t)^{1+\delta} = (1+K_0)^{1+\delta} + (1+\delta)\int_0^t A_s\,ds$$
 
 답하려면 같은 과제를 사람, 에이전트, 혼합 팀에 무작위로 배정하고 검증된 성과와 비용을 재는 실험이 필요합니다.
 
+### 8. 후속 연구: AI가 많이 쓰인 분야에서 성과가 늘었나
+
+**첫 관문에서 멈췄고, AI의 효과에 대해서는 아무것도 말해주지 않습니다.** 2002–06년에 AI 연구가 강했던 나라가 이후 AI를 많이 받아들인 분야에서 피인용 상위 10% 논문을 더 늘렸는지 보려 했습니다. 그러려면 초기 AI 역량이 이후의 AI 도입을 예측해야 하는데, 추정값은 −0.23%p [−0.47, 0.01], F = 4.1로 기준(양의 부호, F ≥ 10)에 못 미쳤습니다. 데이터를 받기 전에 정한 규칙대로 중단했고, 2018–22년의 상위 10% 논문 수는 내려받지 않았습니다. 자세한 내용은 [README-2.md](README-2.md)와 [PLAN-2.md](PLAN-2.md)에 있습니다.
+
 ## 한계
 
 - 논문, 인용, 특허는 지식 자체가 아닙니다. K의 단위와 시작 연도도 임의적입니다.
@@ -131,7 +135,8 @@ $$(1+K_t)^{1+\delta} = (1+K_0)^{1+\delta} + (1+\delta)\int_0^t A_s\,ds$$
 
 ```sh
 uv run --locked python run.py          # 모든 수치와 그림, 인터넷 불필요, 노트북에서 약 1~2분
-uv run --locked python -m pytest -q    # 검사 7개
+uv run --locked python run2.py         # 후속 연구의 관문, 인터넷 불필요, 약 2분
+uv run --locked python -m pytest -q    # 검사 13개
 uv run --locked python paper/check_numbers.py  # 논문의 수치를 결과와 대조
 ```
 
@@ -143,6 +148,7 @@ uv run --locked python paper/check_numbers.py  # 논문의 수치를 결과와 �
 | [kpf.py](kpf.py), [analysis.py](analysis.py) | 추정기와 분석 |
 | [data/kpf_panel.csv](data/kpf_panel.csv), [data/world.csv](data/world.csv) | 분석용 패널과 세계 합계 |
 | [PLAN.md](PLAN.md) | 사전 계획과 변경 사항 |
+| [README-2.md](README-2.md), [results/f2_gates.json](results/f2_gates.json) | 후속 연구의 보고서와 결과 |
 
 ## 자료 출처와 이용 조건
 

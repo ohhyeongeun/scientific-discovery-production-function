@@ -1,0 +1,25 @@
+60 countries, 25 fields; corr(AI, other-CS specialisation) = 0.80; field rise 0.05 to 2.02 points
+
+Primary design: mean estimate, sd, 95% coverage, share with permutation p < 0.05
+noise 0.20 true 0.00: 0.000 0.009 0.93 0.06
+noise 0.20 true 0.02: 0.020 0.009 0.94 0.61
+noise 0.20 true 0.04: 0.040 0.008 0.97 0.98
+noise 0.20 true 0.06: 0.061 0.009 0.91 1.00
+noise 0.35 true 0.00: -0.000 0.014 0.93 0.05
+noise 0.35 true 0.02: 0.021 0.016 0.92 0.30
+noise 0.35 true 0.04: 0.041 0.015 0.91 0.74
+noise 0.35 true 0.06: 0.060 0.014 0.92 0.97
+noise 0.35, country shocks along a 0.05, true 0.00: 0.001 0.018 0.95 0.03
+noise 0.35, country shocks along a 0.05, true 0.04: 0.040 0.019 0.93 0.55
+noise 0.35, country shocks along a 0.05, true 0.06: 0.059 0.018 0.95 0.86
+noise 0.35, country shocks along a 0.10, true 0.00: 0.001 0.027 0.91 0.07
+noise 0.35, country shocks along a 0.10, true 0.04: 0.040 0.028 0.91 0.33
+noise 0.35, country shocks along a 0.10, true 0.06: 0.059 0.027 0.94 0.58
+strong other-CS trend (0.05), true 0.04: 0.040 0.008 0.93 0.98
+
+Naive design, true effect 0: change in ln(all papers) on the cell's own change in AI share
+  AI papers are extra papers the cell would not have had recorded: +0.0105 per point of AI share (sd 0.0000)
+  non-AI papers fluctuate, AI papers do not: -0.0279 per point of AI share (sd 0.0030)
+
+Burden-of-knowledge interaction z x h_f (h random, unit variance), noise 0.2: sd of the interaction estimate
+  0.006; smallest effect found 80% of the time: 0.017

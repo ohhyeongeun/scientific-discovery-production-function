@@ -1,0 +1,1002 @@
+[
+{
+"id": "W2946832756",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3159919752",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3016439526",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W3006464361",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4310781786",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W3155517859",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W3048207205",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3214388408",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4311358495",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4312467624",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W2795122569",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3029851199",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4383707348",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W3139209939",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W7218178989",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4210370132",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W2981428584",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4285686515",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W7217181775",
+"set": "ai",
+"uses_ml": false
+},
+{
+"id": "W3093509097",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W3197894387",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W3014024909",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3004975482",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4388470725",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3045084522",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4281632369",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W2947234623",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4206596163",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W2932198859",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W2797624670",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4206600958",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4220904653",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4225927400",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3157599415",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W3014792314",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W2952789164",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4206850842",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3209876175",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4200000534",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W2903671168",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4223988585",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W3138738751",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3107056776",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W2789993790",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W3004449773",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3095733950",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4211127686",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W2945939318",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4296343608",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W3208864259",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W3097782415",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W2949279762",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4210593746",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4283168205",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W2907985472",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3092164644",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W3116455908",
+"set": "ai",
+"uses_ml": false
+},
+{
+"id": "W2790798973",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3165012920",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3035708455",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W3012200846",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W2883798771",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4213214455",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W2913791538",
+"set": "ai",
+"uses_ml": false
+},
+{
+"id": "W2908049874",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3212210567",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W2886591159",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W3173474709",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4389718645",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W2901919574",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3202904662",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4312367094",
+"set": "ai",
+"uses_ml": false
+},
+{
+"id": "W3119833346",
+"set": "ai",
+"uses_ml": false
+},
+{
+"id": "W3171718182",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3091763823",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4304890015",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4282578416",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W2785222312",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3154630297",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3133803070",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4200102759",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4224302320",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3119134037",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4307545929",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W3094212051",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W2895306397",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W7217187116",
+"set": "ai",
+"uses_ml": false
+},
+{
+"id": "W3198491145",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W2794363085",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4294760992",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3121827937",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W2924108406",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W7110887272",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3108424460",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4308074413",
+"set": "ai",
+"uses_ml": false
+},
+{
+"id": "W4313300198",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4312604057",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3032649465",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4313001864",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W7215374945",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4297229314",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4294344067",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W2986173744",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W2995840943",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W2954046734",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4205811060",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W2901753173",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3205710923",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4206516911",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4381948997",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4223589818",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W2975141961",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3037892866",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4239363973",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W7210113111",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W7219268290",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3030334776",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W2885008105",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W2977895551",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W2944240385",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4200370743",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W7225649429",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3116355089",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4210379881",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4210843732",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4285178158",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W2793851382",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4206054824",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4313398593",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W3138304638",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W3216009181",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4360931046",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W2905232372",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4213436151",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W3211444057",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W2794983659",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W2995463849",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W2907723281",
+"set": "ai",
+"uses_ml": false
+},
+{
+"id": "W7216963340",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W2992787831",
+"set": "ai",
+"uses_ml": false
+},
+{
+"id": "W3091976379",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3035045486",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4205761371",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4312205411",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4411612560",
+"set": "ai",
+"uses_ml": false
+},
+{
+"id": "W7244749564",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4255814126",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3103931269",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W3191857951",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4249036616",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W2795293258",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W3195508011",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W3116335776",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4285145904",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3134400604",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W3015621608",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3190751238",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W2806193626",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3209271193",
+"set": "ai",
+"uses_ml": false
+},
+{
+"id": "W2951443415",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W2922408744",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W2922443520",
+"set": "ai",
+"uses_ml": false
+},
+{
+"id": "W3007574381",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W3193211245",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4312642950",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4224298096",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W3206905519",
+"set": "ai",
+"uses_ml": false
+},
+{
+"id": "W2972176504",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4286696769",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W3002795329",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W2972394581",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W3020214023",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W2990590300",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W2998173081",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4307273497",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W3191045190",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W7198956077",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4214884212",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4220874772",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W2922464659",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3088166725",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W7240447977",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3152999205",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W7245628542",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4200359255",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W3091524389",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W2794188809",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4318820643",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3158133418",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W2944520018",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W2995599361",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3201140938",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3018495986",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4237829781",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4311578048",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4285601661",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4220829496",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W3006770586",
+"set": "other",
+"uses_ml": false
+},
+{
+"id": "W4296035488",
+"set": "ai",
+"uses_ml": true
+},
+{
+"id": "W4297450570",
+"set": "other",
+"uses_ml": false
+}
+]

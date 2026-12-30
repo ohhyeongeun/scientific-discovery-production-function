@@ -9,11 +9,13 @@ import re
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-FILES = {"r": "results/results.json"}
+FILES = {"r": "results/results.json", "f": "results/f2_gates.json"}
 DATA = {k: json.loads((HERE.parent / f).read_text(encoding="utf-8")) for k, f in FILES.items()}
 
 # Not results: definitions and settings from the plan, and dates.
 CONSTANTS = [
+    "between 2002 and 2006", "from 2007--2011 to 2018--2022", "from 2002--2006 to 2007--2011", r"$F \ge 10$", r"within $\pm 0.04$", r"effect of 0.04",
+    r"top 10\% papers", r"at least 93\%; 92\% with the largest", r"at least 80\% &",
     r"top 10\% by citations", r"the top 1\%", "accumulated since 1990", "TOP500", r"Y_{i,t+2}", "inputs from 2004 to 2021", r"95\% intervals from 2,000 bootstrap draws",
     r"at least 80\% of the grid", "2000--2021", "between 2000 and 2021", r"a true $\delta$ of 0.5", r"the 95\% interval contains",
     r"$\delta = -1$", r"$\delta > 0$", "$A > 0$", "includes $-1$", r"has a 10\% error", r"95\% intervals for", "true value of $-0.5$ and severe at 1.",
@@ -41,7 +43,7 @@ def lookup(key):
         v = v[int(p)] if isinstance(v, list) else v[p]
     k = float(scale) if scale else 1
     if isinstance(v, dict):
-        return [v["est"] * k, *sorted(x * k for x in v["ci"])]
+        return [v["est" if "est" in v else "theta"] * k, *sorted(x * k for x in v["ci"])]
     return v * k
 
 
@@ -69,6 +71,7 @@ def main():
             bad.append(f"{key}: text {s}, file {lookup(key)}")
     rest = re.sub(r"\\ci" + arg * 4 + r"|\\res" + arg * 2, " ", text)
     rest = re.sub(r"\\(?:citet|citep|ref|eqref|label|includegraphics(?:\[[^\]]*\])?|url)\{[^}]*\}", " ", rest)
+    rest = re.sub(r"p\{[\d.]+\\linewidth\}", " ", rest)  # column widths
     rest = re.sub(r"\s+", " ", rest)
     for phrase in sorted(CONSTANTS, key=len, reverse=True):
         if phrase in rest:
