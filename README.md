@@ -1,13 +1,16 @@
 # 과학적 발견의 생산함수: 공개 데이터로 무엇을 추정할 수 있고 무엇을 할 수 없는가
 
-**The Economics of Scientific Discovery.** *We estimate dK/dt = a H^α C^β / (1+K)^δ on a panel of 64 countries (inputs 2004–2021, outputs to 2023), with OpenAlex top-10%-cited papers as output, full-time-equivalent researchers as H and TOP500 supercomputing as C. Under rules fixed before estimation, the parameters are not separately identified. The estimated δ is −1.13 [−1.38, −0.90], the opposite sign to "ideas get harder to find", but it moves to +0.26 [−0.09, 0.53] once a country's current output is added: accumulated output mostly stands in for the country's own output level. We find no evidence that TOP500 compute raises output (β = 0.008 [−0.015, 0.031]). Papers per researcher did not fall in 2000–2021; patents per researcher fell in the average country. The functional form itself never saturates for finite δ > −1. All results are associations.*
+**The Economics of Scientific Discovery.** *We estimate dK/dt = a H^α C^β / (1+K)^δ on a panel of 64 countries (inputs 2004–2021, outputs to 2023), with OpenAlex top-10%-cited papers as output, full-time-equivalent researchers as H and TOP500 supercomputing as C. Under rules fixed before estimation, the parameters are not jointly identified: simulations fail to recover α and δ reliably. The estimated δ is −1.13 [−1.38, −0.90]; the interval includes −1, the value at which proportional growth with constant inputs neither rises nor falls. In an exploratory check δ moves to +0.26 [−0.09, 0.53] once current output is added: accumulated output partly tracks a country's changing output level. We find no evidence that TOP500 compute raises output (β = 0.008 [−0.015, 0.031]). We find no evidence that papers per researcher fell in 2000–2021; patents per researcher fell in the average country but not clearly in the total. The functional form itself never saturates for finite δ > −1. All results are associations.*
 
 > AI의 도움을 받아 작성했으며 동료 심사를 거치지 않았습니다. 모든 결과는 상관관계이며 인과효과가 아닙니다.
 
+영문 논문: [paper/main.pdf](paper/main.pdf)
+
 ## 결론
 
-1. **α, β, δ는 이 공개 데이터로 믿을 만하게 분리되지 않습니다.** 이것이 가장 중요한 결과입니다. 기본 추정값은 δ = −1.13 [−1.38, −0.90]로 "연구가 점점 어려워진다"(δ > 0)와 부호가 반대입니다. 그러나 현재 산출량 하나만 추가하면 δ = +0.26 [−0.09, 0.53]이 됩니다. 국가별 누적 논문 수는 "난이도"가 아니라 그 나라의 산출 수준을 대신 나타내고 있었습니다.
-2. **논문 한 편에 드는 연구자 수는 늘지 않았습니다.** 연구자 1인당 과학·공학 논문은 국가 평균 연 +1.1% [−0.1, 2.3]였습니다. 반면 1인당 내국인 특허는 연 −2.3% [−4.0, −0.7]였습니다. "발견"을 무엇으로 재는지에 따라 답이 달라집니다.
+1. **α, β, δ는 이 공개 데이터로 믿을 만하게 분리되지 않습니다.** 이것이 가장 중요한 결과입니다. 기본 추정값은 δ = −1.13 [−1.38, −0.90]입니다. 글자 그대로 읽으면 쌓인 지식이 많을수록 한 해에 나오는 발견도 많다는 뜻입니다. 그러나 현재 산출량 하나만 추가하면(탐색적 분석) δ = +0.26 [−0.09, 0.53]이 됩니다. 국가별 누적 논문 수는 "난이도"보다 그 나라의 산출 수준 변화를 일부 대신 나타내는 것으로 보입니다.
+   **음수인 δ가 "연구가 점점 어려워진다"를 반박하지는 않습니다.** 지식의 *증가율*은 투입이 같을 때 δ > −1이면 떨어지는데, 구간이 −1을 포함하기 때문입니다.
+2. **논문 한 편에 드는 연구자 수가 늘었다는 증거는 없습니다.** 연구자 1인당 과학·공학 논문은 국가 평균 연 +1.1% [−0.1, 2.3]였습니다. 반면 1인당 내국인 특허는 연 −2.3% [−4.0, −0.7]였지만, 모든 나라를 합치면 +2.8% [−4.4, 10.6]로 뚜렷하지 않습니다. "발견"을 무엇으로 재는지에 따라 답이 달라집니다.
 3. **슈퍼컴퓨터 연산량이 산출을 높였다는 증거는 없습니다.** β = 0.008 [−0.015, 0.031]이며, 미리 정한 네 가지 검사를 모두 통과하지 못했습니다. TOP500은 과학용 슈퍼컴퓨터 목록이지 AI 연산량이 아니므로, 이 결과로 AI의 효과를 말할 수 없습니다.
 4. **이 수식에는 포화점이 없습니다.** 투입이 일정해도 지식은 끝없이 늘고, 속도만 계속 느려집니다.
 5. **"연구자 1만 명 대 AI 에이전트 1만 개"는 이 데이터로 답할 수 없습니다.** 에이전트 투입량을 관측한 자료가 없습니다.
@@ -19,7 +22,7 @@
 | 산출 | OpenAlex 논문·리뷰: 전체, 분야·연도 보정 피인용 상위 10%, 상위 1% | 국가별 전체 계수. 공저 논문은 참여국마다 1편 |
 | 산출 | 세계은행 과학·공학 논문, 내국인 특허 출원 | 논문은 분할 계수 |
 | H | OECD MSTI 상근환산 연구자 수, 자료가 10년 미만이면 세계은행(UNESCO) | 3년 이하 공백만 로그 보간 |
-| C | TOP500 11월 목록의 국가별 Rmax 합계 | 목록에 없으면 그해 진입 성능의 절반 |
+| C | TOP500 11월 목록의 국가별 Rmax 합계 | 목록에 없으면 그해 진입 성능의 절반. 기본 표본의 61%가 이 대체값이고, 64개국 중 25개국은 목록에 오른 적이 없음 |
 | K | 같은 산출의 1990년 이후 누적값 | 감가상각률 0~20% |
 
 기본 표본은 64개국, 1,107개 국가-연도입니다. 인도처럼 연구자 통계가 드문 나라는 빠집니다.
@@ -129,6 +132,7 @@ $$(1+K_t)^{1+\delta} = (1+K_0)^{1+\delta} + (1+\delta)\int_0^t A_s\,ds$$
 ```sh
 uv run --locked python run.py          # 모든 수치와 그림, 인터넷 불필요, 노트북에서 약 1~2분
 uv run --locked python -m pytest -q    # 검사 7개
+uv run --locked python paper/check_numbers.py  # 논문의 수치를 결과와 대조
 ```
 
 자료를 새로 받으려면 `uv run --locked python fetch.py raw` 다음에 `uv run --locked python build.py raw`를 실행합니다. 원자료가 갱신되면 수치가 달라질 수 있습니다.

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Can Public Data Identify a Production Function of Scientific Discovery?"
+type: software
+authors:
+  - alias: ohhyeongeun
+version: 1.0.0
+date-released: 2026-12-30
+license: MIT
+repository-code: "https://github.com/ohhyeongeun/scientific-discovery-production-function"

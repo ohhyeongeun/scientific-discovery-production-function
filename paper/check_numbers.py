@@ -1,4 +1,4 @@
-"""Check every number in main.tex against the result files. Needs only Python: python paper/check_numbers.py
+"""Check every number in main.tex against the result files. Run: uv run --locked python paper/check_numbers.py
 
 1. Each \\res{key}{value} and \\ci{key}{value}{low}{high} must equal the rounded value in the JSON file.
 2. No other digit may appear in the text, except the design constants listed below, each as an exact phrase.
@@ -16,12 +16,26 @@ DATA = {k: json.loads((HERE.parent / f).read_text(encoding="utf-8")) for k, f in
 CONSTANTS = [
     r"top 10\% by citations", r"the top 1\%", "accumulated since 1990", "TOP500", r"Y_{i,t+2}", "inputs from 2004 to 2021", r"95\% intervals from 2,000 bootstrap draws",
     r"at least 80\% of the grid", "2000--2021", "between 2000 and 2021", r"a true $\delta$ of 0.5", r"the 95\% interval contains",
+    r"$\delta = -1$", r"$\delta > 0$", "$A > 0$", "includes $-1$", r"has a 10\% error", r"95\% intervals for", "true value of $-0.5$ and severe at 1.",
     r"(1+K)^{\delta}", r"\ln(1+K_{it})", r"(1+K_t)^{1+\delta} = (1+K_0)^{1+\delta} + (1+\delta)", r"\delta \neq -1", r"$\delta > -1$", r"finite $\delta > -1$", r"$\delta < -1$"]
+
+
+def floor_use():
+    """How often the main sample's compute is the assigned entry level instead of a listed total."""
+    sys.path.insert(0, str(HERE.parent))
+    import kpf
+    import numpy as np
+    _, _, used, rows = kpf.data()
+    listed = np.nan_to_num(kpf.M["top500_tf"][rows, kpf.col(kpf.T0):kpf.col(kpf.T1) + 1]) > 0
+    never = int((~(listed & used).any(1)).sum())
+    return {"floor_share": 100 * float((~listed)[used].mean()), "never_listed": never}
 
 
 def lookup(key):
     key, _, scale = key.partition("*")
     source, path = key.split(":", 1)
+    if source == "d":
+        return DERIVED[path]
     v = DATA[source]
     for p in path.split("/"):
         v = v[int(p)] if isinstance(v, list) else v[p]
@@ -34,6 +48,9 @@ def lookup(key):
 def differs(value, shown):
     plain = shown.replace("{,}", "")
     return f"{value:.{len(plain.partition('.')[2])}f}" != plain
+
+
+DERIVED = floor_use()
 
 
 def main():

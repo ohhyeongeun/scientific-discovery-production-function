@@ -24,19 +24,20 @@
 \begin{abstract}
 \noindent
 Whether ideas are getting harder to find, and whether computing offsets it, is often discussed with a knowledge production function in researchers, compute and accumulated knowledge.
-We estimate that function on open data for \res{r:primary/countries}{64} countries under rules fixed before estimation. Its three elasticities are not separately identified.
-The difficulty parameter is \ci{r:primary/delta}{-1.13}{-1.38}{-0.90}, the opposite sign to ``ideas get harder to find'', but it becomes \ci{r:variants/with current output/delta}{0.26}{-0.09}{0.53} once a country's current output is added: accumulated output mostly stands in for the country's size as a producer.
+We estimate that function on open data for \res{r:primary/countries}{64} countries under rules fixed before estimation. By our preset rule its three elasticities are not jointly identified: simulations fail to recover those of researchers and knowledge reliably.
+The difficulty parameter is \ci{r:primary/delta}{-1.13}{-1.38}{-0.90}. Read literally, a larger stock raises the yearly number of discoveries, but the interval includes $-1$, the value at which proportional growth with constant inputs neither rises nor falls.
+In an exploratory check it becomes \ci{r:variants/with current output/delta}{0.26}{-0.09}{0.53} once current output is added, which suggests that accumulated output partly tracks a country's changing output level.
 We find no evidence that supercomputing capacity raises output, \ci{r:primary/beta}{0.008}{-0.015}{0.031}, and the estimate fails all four checks set in advance.
-Articles per researcher did not fall between 2000 and 2021, while resident patents per researcher fell in the average country. All results are associations.
+We find no evidence that articles per researcher fell between 2000 and 2021, while resident patents per researcher fell in the average country but not clearly in the total. All results are associations.
 \end{abstract}
 
 \section{Introduction}
-\citet{bloom2020} report that research productivity, defined as the growth rate of ideas divided by the number of researchers, has fallen steeply in the United States. A common way to write this is
+\citet{bloom2020} report that research productivity, defined as the growth rate of ideas divided by the effective number of researchers, has fallen steeply in the United States. A common way to write this is
 \begin{equation}
 \frac{dK}{dt} = \frac{a\,H^{\alpha} C^{\beta}}{(1+K)^{\delta}},
 \label{eq:model}
 \end{equation}
-where $K$ is accumulated knowledge, $H$ researchers and $C$ computing capacity. A positive $\delta$ means that each discovery makes the next one harder, and a positive $\beta$ means that computing helps.
+where $K$ is accumulated knowledge, $H$ researchers and $C$ computing capacity. A positive $\delta$ means that a larger stock lowers the absolute flow of discoveries. Proportional growth with constant inputs falls whenever $\delta > -1$, so a negative $\delta$ need not contradict Bloom et al. A positive $\beta$ means that computing helps.
 The equation is easy to simulate and tempting to calibrate. We ask a prior question: do public data determine its parameters?
 
 There are reasons for doubt. \citet{erdil2024} show that inputs and output are so closely correlated in United States productivity data that two of the exponents cannot be told apart.
@@ -45,7 +46,7 @@ A country panel offers more variation than one national series, and we test whet
 
 \section{Data and method}
 Output $Y$ is a country's yearly number of articles and reviews in the top 10\% by citations for their field and year, from OpenAlex, counting a joint paper once for each country. Alternatives are all papers, the top 1\%, science and engineering articles counted fractionally (World Bank) and resident patents.
-$H$ is full-time-equivalent researchers (OECD, or UNESCO through the World Bank). $C$ is the summed performance of a country's systems in the November TOP500 lists. This is scientific supercomputing, not AI compute. $K$ is the same output accumulated since 1990.
+$H$ is full-time-equivalent researchers (OECD, or UNESCO through the World Bank). $C$ is the summed performance of a country's systems in the November TOP500 lists. This is scientific supercomputing, not AI compute. Countries without a listed system get half of that year's entry level, which applies to \res{d:floor_share}{61}\% of country-years; \res{d:never_listed}{25} of the countries are never listed. $C$ therefore carries little information for most of the sample. $K$ is the same output accumulated since 1990.
 
 Taking logs of \eqref{eq:model}, for country $i$ and year $t$,
 \begin{equation}
@@ -56,21 +57,21 @@ The main sample has \res{r:primary/countries}{64} countries and \res{r:primary/n
 
 Hypotheses, the main specification and the decision rules were committed before any model was estimated. The parameters count as separated only if simulations on the real input paths recover known values, $\delta$ keeps one sign over a grid of \res{r:grid/summary/specs}{100} specifications, and a half-panel jackknife agrees with the main estimate.
 Evidence for compute requires an interval above zero, survival of future compute as a control, a permutation test, and a positive sign in at least 80\% of the grid.
-Adding current output and simulating unobserved country trends were ideas that came after the first results, and we label them exploratory.
+Adding current output and simulating unobserved country trends were ideas that came after the first results, and we label them exploratory. The noise calibration of the planned simulations was also revised after the first results; the plan lists all such changes.
 
 \section{Results}
 \subsection{Output per researcher}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{../figs/fig1_productivity.pdf}
-\caption{Output per researcher, over countries with data at both ends of 2000--2021. (a) Sum of countries, relative to the first year. (b) Average yearly trend across countries, with intervals.}
+\caption{Output per researcher, over countries with data in every year of 2000--2021; the set differs by output. (a) Sum of countries, relative to the first year. (b) Average yearly trend across countries, with intervals.}
 \label{fig:prod}
 \end{figure}
 
-Science and engineering articles per researcher changed by \ci{r:trends/articles/equal_weight*100}{1.1}{-0.1}{2.3}\% a year in the average country, so we do not find that an article became more costly in researchers (Figure~\ref{fig:prod}).
-Resident patents per researcher fell by \ci{r:trends/patents/equal_weight*-100}{2.3}{0.7}{4.0}\% a year. The answer thus depends on what counts as a discovery.
+Science and engineering articles per researcher changed by \ci{r:trends/articles/equal_weight*100}{1.1}{-0.1}{2.3}\% a year in the average country, so we find no evidence that an article became more costly in researchers, although the trend was negative in \res{r:trends/articles/share_of_countries_falling*100}{49}\% of countries (Figure~\ref{fig:prod}).
+Resident patents per researcher fell by \ci{r:trends/patents/equal_weight*-100}{2.3}{0.7}{4.0}\% a year. Summed over countries, however, the patent trend is \ci{r:trends/patents/aggregate*100}{2.8}{-4.4}{10.6}\%, driven by China. The answer thus depends on what counts as a discovery and on the weighting.
 More co-authorship across countries, wider database coverage and changed publishing habits may all have raised the paper counts.
-This does not contradict \citet{bloom2020}, whose measure divides the \emph{growth rate} of the stock by researchers. By that definition our article data also show a fall, of \ci{r:trends/articles/proportional_productivity_inventory_start*-100}{2.8}{2.3}{4.4}\% a year.
+This does not contradict \citet{bloom2020}, whose measure divides the \emph{growth rate} of the stock by researchers. In an exploratory calculation by that definition, summed over countries and with an estimated starting stock, our article data also show a fall, of \ci{r:trends/articles/proportional_productivity_inventory_start*-100}{2.8}{2.3}{4.4}\% a year.
 
 \subsection{The parameters are not separated}
 \begin{table}[t]
@@ -95,37 +96,42 @@ $\delta$ (difficulty) & \ci{r:primary/delta}{-1.13}{-1.38}{-0.90} & \res{r:grid/
 \label{fig:id}
 \end{figure}
 
-Read literally, the main estimate of $\delta$ says that accumulated knowledge makes discovery easier (Table~\ref{tab:main}). We do not read it that way, for three reasons (Figure~\ref{fig:id}).
+Read literally, the main estimate of $\delta$ says that a larger stock raises the flow of discoveries (Table~\ref{tab:main}). We do not read it that way, for three reasons (Figure~\ref{fig:id}).
 
 First, little variation is left. Country and year effects leave \res{r:primary/lnK_variance_left/after_year_effects_too*100}{8.6}\% of the within-country variation in $\ln K$. Year effects also absorb the world stock of knowledge entirely, and that shared stock is what the theory is about.
-Removing the year effects does not help, because the sample totals of $\ln H$ and $\ln K$ then correlate at \res{r:trends/top10/corr_lnH_lnK_aggregate}{0.98}.
+Replacing the year effects with the world stock gives \ci{r:variants/world K, no year effects/delta}{-0.83}{-1.22}{-0.46}, and \ci{r:variants/world K, linear trend/delta}{-1.10}{-1.85}{-0.23} with a linear trend added. But the world stock varies only over time, so it cannot be told apart from other worldwide changes.
 
-Second, adding current output moves $\delta$ from strongly negative to about zero or above. A country's accumulated papers mostly record how much that country produces. The new value is not an estimate of difficulty either.
+Second, adding current output moves $\delta$ from strongly negative to about zero (exploratory). Over the other four outputs the same step gives values from \res{r:variants/with current output, top1/delta/est}{-0.15} to \res{r:variants/with current output, all/delta/est}{0.35}, with intervals above zero for all papers and for articles. Accumulated output seems partly to track a country's changing output level. Because current output is itself part of $K$, the new value is not an estimate of difficulty either.
 
-Third, simulations show large errors under a plausible departure from the model. When countries have unobserved growth trends as large as the real residuals, a true $\delta$ of 0.5 is estimated as \res{r:monte_carlo/13/delta/mean}{-0.01} on average, and the 95\% interval contains the truth in \res{r:monte_carlo/13/delta/coverage*100}{26}\% of samples.
-This bias alone does not explain the whole main estimate. A country's own stock is probably a poor measure of difficulty, but that is our inference.
+Third, exploratory simulations show that errors can be large under a plausible departure from the model. When countries have unobserved growth trends as large as the real residuals, a true $\delta$ of 0.5 is estimated as \res{r:monte_carlo/13/delta/mean}{-0.01} on average, and the 95\% interval contains the truth in \res{r:monte_carlo/13/delta/coverage*100}{26}\% of samples.
+The error is small at a true value of $-0.5$ and severe at 1. This bias alone does not explain the main estimate: allowing for country trends in the real data still gives \ci{r:variants/with country trends/delta}{-0.98}{-1.33}{-0.24}. A country's own stock is probably a poor measure of difficulty, but that is our inference.
 
-By the rules set in advance the verdict is ``not separated'': the sign and jackknife checks passed, and the simulation check failed.
+By the rules set in advance the verdict is ``not separated''. The sign and jackknife checks passed. The planned simulations failed: 95\% intervals for $\delta$ covered the truth in \res{r:monte_carlo/2/delta/coverage*100}{47} to \res{r:monte_carlo/0/delta/coverage*100}{56}\% of samples with independent noise and in \res{r:monte_carlo/8/delta/coverage*100}{78} to \res{r:monte_carlo/6/delta/coverage*100}{94}\% in the other planned scenarios, and those for $\alpha$ in \res{r:monte_carlo/8/alpha/coverage*100}{66} to \res{r:monte_carlo/6/alpha/coverage*100}{72}\% when $H$ has a 10\% error.
+The coefficient on compute was recovered in every scenario, so its estimate near zero is not a product of these failures.
 
 \subsection{Compute}
 None of the four checks was passed. The interval of $\beta$ includes zero. With compute from three years ahead added, $\beta$ is \ci{r:placebos/with_compute_3y_ahead/beta}{0.010}{-0.011}{0.032}, still including zero.
 The permutation test gives $p=\res{r:placebos/permutation/p_two_sided}{0.71}$, and \res{r:grid/summary/beta/share_positive*100}{71}\% of the grid is positive. Compute measured three years \emph{after} the output, which cannot be a cause, has a coefficient larger in size than compute measured before it: \ci{r:placebos/compute_3y_after_outcome/beta}{-0.040}{-0.071}{-0.014}.
-The data are therefore not clean enough to reveal a small effect. The result does not contradict the paper-level study of \citet{bianchini2025}, who report higher novelty and impact for papers that combine AI and supercomputing and do not claim causation.
+The planned contrast between physical sciences, which use supercomputers, and social and health sciences is also null, \ci{r:placebos/physical_minus_social_health/beta}{-0.002}{-0.026}{0.024}. Other entry levels, and the \res{r:variants/listed 10+ years only/countries}{24} countries listed for at least ten years, give intervals that include zero too. The data are not clean enough to reveal a small effect. The result does not contradict the paper-level study of \citet{bianchini2025}, who report higher novelty and impact for papers that combine AI and supercomputing and do not claim causation.
+
+\subsection{Forecasts}
+In the planned five-year forecast test the full model met our rule for an improvement over an autoregression, with an error ratio of \ci{r:forecast/top10/models/full/ratio_to_autoregressive}{0.957}{0.881}{0.988}. We do not read this as support for the production function.
+Adding researchers alone gives \res{r:forecast/top10/models/autoregressive + H/ratio_to_autoregressive/est}{0.958}, and the gain was not confirmed for the three other outputs tested.
 
 \subsection{What the functional form implies}
 With constant inputs $A = aH^{\alpha}C^{\beta}$, \eqref{eq:model} integrates to
 \begin{equation}
 (1+K_t)^{1+\delta} = (1+K_0)^{1+\delta} + (1+\delta)\,A\,t, \qquad \delta \neq -1.
 \end{equation}
-For any finite $\delta > -1$, $K$ grows without bound and only its growth rate falls toward zero, so the equation has no saturation point. A plateau needs another assumption, such as knowledge becoming obsolete.
-For $\delta < -1$ the stock diverges in finite time. The main estimate lies there, which is one more reason not to use it for forecasts.
+For any finite $\delta > -1$ and $A > 0$, $K$ grows without bound while its proportional growth rate falls toward zero; for $\delta > 0$ the yearly increment also falls toward zero. The equation thus has no saturation point. A plateau needs another assumption, such as knowledge becoming obsolete.
+At $\delta = -1$ growth is exponential, and for $\delta < -1$ the stock diverges in finite time. The point estimate lies in that last region, though its interval includes $-1$, which is one more reason not to extrapolate it.
 
 \section{Limitations}
 Papers, citations and patents are not knowledge, and the unit and starting year of $K$ are arbitrary. Database coverage changes over time. Researcher statistics contain breaks and interpolation, and the sample favours countries with good statistics.
-TOP500 lists are voluntary and omit cloud and most AI computing. No data on the use of AI agents exist at this level, so the exchange rate between researchers and agents cannot be estimated here. Spillovers between countries are not modelled. We did not carry out a systematic literature review.
+TOP500 lists are voluntary and omit cloud and most AI computing. We found no data on the use of AI agents at this level, so the exchange rate between researchers and agents cannot be estimated here. Spillovers between countries are not modelled. We did not carry out a systematic literature review.
 
 \section{Conclusion}
-A production function of discovery can be written down and fitted, but public country data do not determine its exponents. Published or simulated values for the difficulty of research, or for the contribution of computing, should come with a test of whether the data could have told a different value apart.
+A production function of discovery can be written down and fitted, but the country panel and estimators used here do not reliably determine all its exponents. Published or simulated values for the difficulty of research, or for the contribution of computing, should come with a test of whether the data could have told a different value apart.
 
 \section*{Availability}
 Code, data, the plan and all results are at \url{https://github.com/ohhyeongeun/scientific-discovery-production-function}. This work was produced with substantial AI assistance and has not been peer reviewed.
